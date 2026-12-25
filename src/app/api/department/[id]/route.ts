@@ -53,7 +53,7 @@ export async function PUT(req: NextRequest, { params }: IRouteParams) {
       { status: 200 }
     );
   } catch (error) {
-    console.log('invailed update department', error);
+    console.log('update department error', error);
     const code = (error as { code?: string }).code;
     if (code === 'P2002') {
       return NextResponse.json(
@@ -62,7 +62,7 @@ export async function PUT(req: NextRequest, { params }: IRouteParams) {
       );
     }
     return NextResponse.json(
-      { message: 'internal server error' },
+      { message: 'Internal server error' },
       { status: 500 }
     );
   }
